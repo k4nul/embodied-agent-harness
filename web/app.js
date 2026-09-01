@@ -259,6 +259,9 @@ async function initialize() {
       const option = document.createElement("option"); option.value = device.device_id || device.id; option.textContent = option.value;
       ui["device-select"].append(option);
     }
+    const defaultDevice = (devices.items || devices).find((device) => device.enabled && device.adapter_type === "simulator")
+      || (devices.items || devices).find((device) => device.enabled);
+    if (defaultDevice) ui["device-select"].value = defaultDevice.device_id || defaultDevice.id;
     for (const capability of capabilities.items || capabilities) {
       const item = document.createElement("li");
       item.textContent = `${capability.id || capability.capability_id} · ${capability.risk_level || capability.riskLevel}`;
