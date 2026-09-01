@@ -1,0 +1,29 @@
+apiVersion: eah/v1
+kind: Capability
+metadata:
+  id: device.read_distance
+  version: 1.0.0
+  displayName: Read distance
+spec:
+  description: Read the configured distance sensor in metres.
+  riskLevel: READ_ONLY
+  tool:
+    name: device_read_distance
+    parameters:
+      type: object
+      properties: {}
+      required: []
+      additionalProperties: false
+  policy:
+    confirmation: NEVER
+    preconditions:
+      - device.online
+      - device.controller_ready
+      - device.distance_sensor_healthy
+  execution:
+    timeoutMs: 5000
+    cancellable: true
+    idempotent: true
+    retries: 1
+  verification:
+    type: NONE

@@ -1,0 +1,39 @@
+environment: development
+host: 127.0.0.1
+port: 8000
+database_url: sqlite+aiosqlite:///./data/eah.db
+ai_provider: mock
+mock_transcript: 상태 알려줘
+openai_model: gpt-5.6
+openai_transcribe_model: gpt-4o-transcribe
+openai_tts_model: gpt-4o-mini-tts
+openai_store: false
+openai_timeout_seconds: 15
+openai_max_retries: 1
+audio_max_bytes: 10485760
+audio_max_duration_seconds: 15
+capability_directory: capabilities
+device_directory: devices
+prompt_path: prompts/agent_v1.md
+process_tasks_path: config/process-tasks.yaml
+confirmation_ttl_seconds: 60
+action_timeout_seconds: 15
+shutdown_timeout_seconds: 5
+log_level: INFO
+json_logging: true
+raw_audio_persistence_disabled: true
+tts_enabled: false
+policy:
+  allow_motion_without_confirmation: false
+  force_confirmation: []
+  confirmation_ttl_seconds: 60
+simulator:
+  default_delay_ms: 30
+  production_fault_injection: false
+serial:
+  reconnect_max_seconds: 8
+  read_timeout_seconds: 1
+  command_timeout_seconds: 5
+  max_frame_bytes: 65536
+ros:
+  enabled: false

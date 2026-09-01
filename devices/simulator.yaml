@@ -1,0 +1,33 @@
+apiVersion: eah/v1
+kind: Device
+metadata:
+  id: sim-01
+  displayName: Default simulator
+spec:
+  enabled: true
+  adapter:
+    type: simulator
+    enabled: true
+    settings:
+      operationDelayMs: 50
+  capabilities:
+    - capabilityId: device.get_state
+      binding:
+        operation: get_state
+    - capabilityId: device.read_distance
+      binding:
+        operation: read_distance
+    - capabilityId: device.set_led
+      binding:
+        operation: set_led
+    - capabilityId: device.set_servo_angle
+      binding:
+        operation: set_servo_angle
+    - capabilityId: device.stop_all
+      binding:
+        operation: stop_all
+    - capabilityId: system.run_diagnostics
+      binding:
+        adapterType: process
+        operation: run_task
+        taskId: system.run_diagnostics

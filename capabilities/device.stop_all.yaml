@@ -1,0 +1,28 @@
+apiVersion: eah/v1
+kind: Capability
+metadata:
+  id: device.stop_all
+  version: 1.0.0
+  displayName: Stop all device motion
+spec:
+  description: Stop current motion without resetting or disabling an emergency-stop latch.
+  riskLevel: LOW_RISK
+  tool:
+    name: device_stop_all
+    parameters:
+      type: object
+      properties: {}
+      required: []
+      additionalProperties: false
+  policy:
+    confirmation: NEVER
+    preconditions: []
+  execution:
+    timeoutMs: 3000
+    cancellable: false
+    idempotent: true
+    retries: 1
+  verification:
+    type: STATE_EQUALS
+    statePath: motion_state
+    expectedValue: IDLE

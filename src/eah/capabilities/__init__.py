@@ -1,0 +1,45 @@
+"""Trusted capability registry."""
+
+from .models import (
+    CAPABILITY_ID_PATTERN,
+    KNOWN_PRECONDITIONS,
+    CapabilityManifest,
+    CapabilityMetadata,
+    CapabilityPolicy,
+    CapabilitySpec,
+    CapabilityTool,
+    DeviceAdapterSpec,
+    DeviceCapabilityBinding,
+    DeviceManifest,
+    DeviceMetadata,
+    DeviceSpec,
+    ExecutionRules,
+    RegistryValidationReport,
+    VerificationSpec,
+    normalize_tool_name,
+    validate_tool_schema,
+)
+from .registry import ADAPTER_OPERATIONS, CapabilityRegistry, RegistryValidationError
+
+__all__ = [
+    "ADAPTER_OPERATIONS",
+    "CAPABILITY_ID_PATTERN",
+    "KNOWN_PRECONDITIONS",
+    "CapabilityManifest",
+    "CapabilityMetadata",
+    "CapabilityPolicy",
+    "CapabilityRegistry",
+    "CapabilitySpec",
+    "CapabilityTool",
+    "DeviceAdapterSpec",
+    "DeviceCapabilityBinding",
+    "DeviceManifest",
+    "DeviceMetadata",
+    "DeviceSpec",
+    "ExecutionRules",
+    "RegistryValidationError",
+    "RegistryValidationReport",
+    "VerificationSpec",
+    "normalize_tool_name",
+    "validate_tool_schema",
+]

@@ -1,0 +1,10 @@
+environment: development
+host: 127.0.0.1
+port: 8000
+database_url: sqlite+aiosqlite:///./data/eah.db
+ai_provider: mock
+capability_directory: capabilities
+device_directory: devices
+simulator:
+  default_delay_ms: 30
+  production_fault_injection: false

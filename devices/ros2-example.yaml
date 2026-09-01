@@ -1,0 +1,43 @@
+apiVersion: eah/v1
+kind: Device
+metadata:
+  id: ros-robot-01
+  displayName: ROS 2 mock mapping example
+spec:
+  enabled: false
+  adapter:
+    type: ros2
+    enabled: false
+    settings:
+      nodeName: embodied_agent_harness
+  capabilities:
+    - capabilityId: device.get_state
+      binding:
+        type: ros2_service
+        endpoint: /eah_demo/get_state
+        interface: eah_demo_interfaces/srv/GetState
+    - capabilityId: device.read_distance
+      binding:
+        type: ros2_service
+        endpoint: /eah_demo/read_distance
+        interface: eah_demo_interfaces/srv/ReadDistance
+    - capabilityId: device.set_led
+      binding:
+        type: ros2_service
+        endpoint: /eah_demo/set_led
+        interface: eah_demo_interfaces/srv/SetLed
+        argumentMapping:
+          state: request.state
+    - capabilityId: device.set_servo_angle
+      binding:
+        type: ros2_action
+        endpoint: /eah_demo/set_servo_angle
+        interface: eah_demo_interfaces/action/SetServoAngle
+        argumentMapping:
+          angle_deg: goal.angle_deg
+    - capabilityId: device.stop_all
+      binding:
+        type: ros2_topic_publish
+        endpoint: /eah_demo/stop
+        interface: std_msgs/msg/Empty
+        staticMessage: {}

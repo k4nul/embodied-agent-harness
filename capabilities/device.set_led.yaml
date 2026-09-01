@@ -1,0 +1,34 @@
+apiVersion: eah/v1
+kind: Capability
+metadata:
+  id: device.set_led
+  version: 1.0.0
+  displayName: Set LED
+spec:
+  description: Set the configured indicator LED on or off.
+  riskLevel: LOW_RISK
+  tool:
+    name: device_set_led
+    parameters:
+      type: object
+      properties:
+        state:
+          type: boolean
+      required:
+        - state
+      additionalProperties: false
+  policy:
+    confirmation: NEVER
+    preconditions:
+      - device.online
+      - device.estop_released
+      - device.controller_ready
+  execution:
+    timeoutMs: 5000
+    cancellable: true
+    idempotent: true
+    retries: 1
+  verification:
+    type: STATE_EQUALS
+    statePath: led.on
+    expectedFromArgument: state

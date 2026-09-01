@@ -1,0 +1,39 @@
+apiVersion: eah/v1
+kind: Capability
+metadata:
+  id: device.set_servo_angle
+  version: 1.0.0
+  displayName: Set servo angle
+spec:
+  description: Move the configured servo to an absolute safe angle.
+  riskLevel: MOTION
+  tool:
+    name: device_set_servo_angle
+    parameters:
+      type: object
+      properties:
+        angle_deg:
+          type: number
+          minimum: 0
+          maximum: 180
+      required:
+        - angle_deg
+      additionalProperties: false
+  policy:
+    confirmation: ALWAYS
+    preconditions:
+      - device.online
+      - device.estop_released
+      - device.controller_ready
+      - device.obstacle_clear
+      - device.servo_healthy
+  execution:
+    timeoutMs: 10000
+    cancellable: true
+    idempotent: true
+    retries: 0
+  verification:
+    type: STATE_TOLERANCE
+    statePath: servo.angle_deg
+    expectedFromArgument: angle_deg
+    tolerance: 2.0

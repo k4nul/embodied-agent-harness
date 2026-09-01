@@ -1,0 +1,26 @@
+apiVersion: eah/v1
+kind: Capability
+metadata:
+  id: system.run_diagnostics
+  version: 1.0.0
+  displayName: Run diagnostics
+spec:
+  description: Run the locally registered, allowlisted diagnostics task.
+  riskLevel: READ_ONLY
+  tool:
+    name: system_run_diagnostics
+    parameters:
+      type: object
+      properties: {}
+      required: []
+      additionalProperties: false
+  policy:
+    confirmation: NEVER
+    preconditions: []
+  execution:
+    timeoutMs: 10000
+    cancellable: true
+    idempotent: true
+    retries: 1
+  verification:
+    type: ADAPTER
