@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Embodied Agent Harness</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">LOCAL CONTROL GATEWAY</p>
+        <h1>Embodied Agent Harness</h1>
+      </div>
+      <div id="connection" class="status-chip offline" role="status">연결 확인 중</div>
+    </header>
+
+    <main>
+      <section class="device-card panel" aria-labelledby="device-heading">
+        <div class="section-heading">
+          <h2 id="device-heading">장치</h2>
+          <label>선택
+            <select id="device-select" aria-label="장치 선택"></select>
+          </label>
+        </div>
+        <div id="estop-state" class="estop-state" role="status">E-Stop 상태 확인 중</div>
+        <dl id="device-state" class="state-grid"></dl>
+        <div class="safety-actions">
+          <button id="stop-button" class="stop-button" type="button">Stop</button>
+          <button id="estop-button" class="estop-button" type="button">Emergency Stop</button>
+        </div>
+      </section>
+
+      <section class="command-card panel" aria-labelledby="command-heading">
+        <div class="section-heading">
+          <h2 id="command-heading">명령</h2>
+          <label class="toggle"><input id="tts-toggle" type="checkbox"> 결과 읽기</label>
+        </div>
+        <form id="command-form">
+          <label for="command-input">텍스트 명령</label>
+          <div class="command-row">
+            <input id="command-input" name="text" autocomplete="off" maxlength="1000"
+                   placeholder="예: LED 켜줘" required>
+            <button id="send-button" type="submit">보내기</button>
+          </div>
+        </form>
+        <div class="voice-row">
+          <button id="record-button" type="button" aria-pressed="false">Push-to-talk 시작</button>
+          <span id="recording-status" role="status">마이크 대기</span>
+        </div>
+        <div class="transcript">
+          <span>Transcript</span>
+          <strong id="transcript-text">—</strong>
+        </div>
+        <div id="api-error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section class="action-card panel" aria-labelledby="action-heading">
+        <div class="section-heading">
+          <h2 id="action-heading">현재 Action</h2>
+          <span id="action-status" class="status-chip">없음</span>
+        </div>
+        <dl class="action-grid">
+          <div><dt>Capability</dt><dd id="action-capability">—</dd></div>
+          <div><dt>Arguments</dt><dd><code id="action-arguments">—</code></dd></div>
+          <div><dt>Risk</dt><dd id="action-risk">—</dd></div>
+          <div><dt>Policy</dt><dd id="action-policy">—</dd></div>
+        </dl>
+        <progress id="action-progress" max="100" value="0">0%</progress>
+        <p id="action-message">명령을 입력하세요.</p>
+        <div id="confirmation-panel" class="confirmation" hidden>
+          <h3>로컬 정책 확인 필요</h3>
+          <p id="confirmation-summary"></p>
+          <p>만료까지 <strong id="confirmation-expiry">—</strong></p>
+          <button id="confirm-button" type="button">이 동작 확인</button>
+        </div>
+        <output id="execution-result" class="result">—</output>
+      </section>
+
+      <section class="capability-card panel" aria-labelledby="capability-heading">
+        <h2 id="capability-heading">등록 Capability</h2>
+        <ul id="capability-list" class="capability-list"></ul>
+      </section>
+
+      <section class="audit-card panel" aria-labelledby="audit-heading">
+        <h2 id="audit-heading">최근 Audit</h2>
+        <ol id="audit-timeline" class="timeline"></ol>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17202a;
+  background: #eef1f5;
+  font-synthesis: none;
+  --ink: #17202a;
+  --muted: #5f6b78;
+  --line: #d8dee7;
+  --panel: #ffffff;
+  --accent: #0d6b65;
+  --danger: #a80f22;
+  --stop: #dd6b20;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  color: #f8fafc;
+  background: #17202a;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: clamp(1.25rem, 4vw, 2rem); }
+h2 { font-size: 1.1rem; }
+.eyebrow { margin-bottom: .25rem; color: #85d5cc; font-size: .72rem; letter-spacing: .16em; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.device-card, .command-card { grid-column: span 6; }
+.action-card { grid-column: span 8; }
+.capability-card { grid-column: span 4; }
+.audit-card { grid-column: 1 / -1; }
+
+.section-heading, .command-row, .voice-row, .safety-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+}
+
+label { color: var(--muted); font-size: .85rem; }
+input, select, button {
+  min-height: 44px; border: 1px solid var(--line); border-radius: 8px; font: inherit;
+}
+input, select { padding: .55rem .7rem; background: transparent; color: inherit; }
+input { flex: 1; min-width: 0; }
+button { padding: .55rem 1rem; color: #fff; background: var(--accent); border-color: transparent; cursor: pointer; font-weight: 650; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #67c9bf; outline-offset: 2px; }
+
+.status-chip { display: inline-flex; align-items: center; padding: .3rem .65rem; border-radius: 999px; background: #dfe7ee; font-size: .8rem; }
+.status-chip.online { color: #baf4da; background: #195c48; }
+.status-chip.offline { color: #ffe7e7; background: #741b24; }
+.estop-state { margin-bottom: .75rem; padding: .65rem; border-left: 4px solid var(--accent); background: #edf9f7; }
+.estop-state.latched { border-color: var(--danger); color: var(--danger); background: #fff1f2; font-weight: 700; }
+
+.state-grid, .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+.state-grid div, .action-grid div { padding: .6rem; background: #f6f8fa; border-radius: 8px; }
+dt { color: var(--muted); font-size: .75rem; }
+dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+
+.safety-actions { margin-top: 1rem; }
+.safety-actions button { flex: 1; }
+.stop-button { background: var(--stop); }
+.estop-button { background: var(--danger); text-transform: uppercase; border: 3px solid #700817; }
+
+.voice-row { margin-top: .8rem; justify-content: flex-start; }
+#record-button.recording { background: var(--danger); animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .72; } }
+
+.transcript, .result { display: block; margin-top: .8rem; padding: .75rem; background: #f6f8fa; border-radius: 8px; white-space: pre-wrap; }
+.transcript span { display: block; color: var(--muted); font-size: .72rem; }
+.error { margin-top: .8rem; padding: .7rem; color: var(--danger); background: #fff1f2; border-radius: 8px; }
+.confirmation { margin-top: .8rem; padding: 1rem; border: 2px solid var(--stop); border-radius: 8px; background: #fff8ed; }
+progress { width: 100%; height: 1rem; }
+code { font-size: .8rem; }
+
+.capability-list, .timeline { margin: 0; padding-left: 1.2rem; }
+.capability-list li, .timeline li { margin: .45rem 0; }
+.risk-motion { color: var(--stop); font-weight: 700; }
+.risk-read { color: var(--accent); }
+.timeline time { color: var(--muted); font-size: .75rem; }
+
+@media (max-width: 800px) {
+  .device-card, .command-card, .action-card, .capability-card { grid-column: 1 / -1; }
+  .state-grid, .action-grid { grid-template-columns: 1fr; }
+  header { align-items: flex-start; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { color: #edf2f7; background: #10151b; --panel: #182129; --line: #34414d; --muted: #a6b1bd; }
+  input, select { color: #edf2f7; }
+  .state-grid div, .action-grid div, .transcript, .result { background: #202b35; }
+  .estop-state { color: #c2f2eb; background: #133e3a; }
+  .estop-state.latched, .error { color: #ffb3bd; background: #4c111b; }
+  .confirmation { color: #ffe1b3; background: #422b12; }
+}
