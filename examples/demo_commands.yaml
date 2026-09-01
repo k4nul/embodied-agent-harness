@@ -1,0 +1,78 @@
+# Human-readable companion to `uv run eah demo`.
+# The current demo command owns its executable scenario in src/eah/cli/app.py;
+# this file is documentation and sample client input, not runtime policy.
+apiVersion: eah.demo/v1
+deviceId: sim-01
+provider: mock
+commands:
+  - id: state
+    text: 상태 알려줘
+    expectedCapability: device.get_state
+    expectedStatus: SUCCEEDED
+
+  - id: led-on
+    text: LED 켜줘
+    expectedCapability: device.set_led
+    expectedArguments:
+      state: true
+    expectedStatus: SUCCEEDED
+    expectedVerification: success
+
+  - id: distance
+    text: 거리 알려줘
+    expectedCapability: device.read_distance
+    expectedStatus: SUCCEEDED
+
+  - id: servo-45
+    text: 서보를 45도로 움직여
+    expectedCapability: device.set_servo_angle
+    expectedArguments:
+      angle_deg: 45
+    expectedInitialStatus: AWAITING_CONFIRMATION
+    expectedStateBeforeConfirmation:
+      servo.angle_deg: 90
+    confirmationRequired: true
+    expectedFinalStatus: SUCCEEDED
+    expectedProgressEventsMinimum: 1
+    expectedStateAfterConfirmation:
+      servo.angle_deg: 45
+    expectedVerification: success
+
+  - id: diagnostics
+    text: 진단 프로그램 실행해
+    expectedCapability: system.run_diagnostics
+    expectedStatus: SUCCEEDED
+    expectedAdapter: process
+
+  - id: long-motion
+    text: 서보를 120도로 움직여
+    expectedCapability: device.set_servo_angle
+    confirmationRequired: true
+    expectedInitialStatus: AWAITING_CONFIRMATION
+
+  - id: local-stop
+    text: 멈춰
+    expectedFastPath: stop_all
+    aiProviderCalled: false
+    expectedStatus: SUCCEEDED
+    expectedActiveMotionStatus:
+      - ABORTED
+      - CANCELLED
+
+  - id: emergency-stop
+    text: 비상 정지
+    expectedFastPath: emergency_stop
+    aiProviderCalled: false
+    expectedStatus: SUCCEEDED
+    expectedState:
+      estop_latched: true
+
+  - id: motion-after-estop
+    text: 서보를 30도로 움직여
+    expectedCapability: device.set_servo_angle
+    expectedStatus: REJECTED
+    expectedPolicyRuleContains: estop
+
+finalChecks:
+  auditChainValid: true
+  rawAudioPersisted: false
