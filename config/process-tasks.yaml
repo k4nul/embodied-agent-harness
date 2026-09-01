@@ -1,0 +1,17 @@
+tasks:
+  system.run_diagnostics:
+    executable: python3
+    fixedArgs:
+      - tasks/run_diagnostics.py
+    trustedFileArgIndexes:
+      - 0
+    workingDirectory: .
+    allowlistRoot: .
+    timeoutMs: 10000
+    terminateGraceMs: 500
+    maxStdoutBytes: 65536
+    maxStderrBytes: 65536
+    allowedEnvironment:
+      - LANG
+      - LC_ALL
+    idempotent: true
