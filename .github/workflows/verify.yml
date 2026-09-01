@@ -1,0 +1,42 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      EAH_AI_PROVIDER: mock
+      EAH_DATABASE_URL: sqlite+aiosqlite:///./data/ci.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.12.8"
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen --all-extras
+      - run: uv run alembic upgrade head
+      - run: uv run ruff format --check .
+      - run: uv run ruff check .
+      - run: uv run mypy --strict src/eah
+      - run: uv run pytest --cov=src/eah --cov-report=term-missing --cov-fail-under=85
+      - run: uv run eah capabilities validate
+      - run: uv run eah demo
+      - run: uv run eah audit verify
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install platformio
+      - run: platformio run --project-dir firmware/esp32-reference
